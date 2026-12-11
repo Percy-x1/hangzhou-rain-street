@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+raw_assets/
+debug_out/
+exports/
+.DS_Store
+*.log

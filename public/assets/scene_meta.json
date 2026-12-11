@@ -1,0 +1,122 @@
+{
+  "width": 2048,
+  "height": 1152,
+  "aspect": 1.777778,
+  "camera": {
+    "focal_mm": 35.0,
+    "height_m": 0.86,
+    "near_m": 1.6,
+    "far_m": 52.0,
+    "focus_m": 6.0
+  },
+  "lights": [
+    {
+      "id": "sign",
+      "file": "off_1_sign.jpeg",
+      "label": "片儿川招牌",
+      "type": "fluorescent",
+      "color_hex": "#ff8f6b",
+      "default_intensity": 1.0,
+      "uv": [
+        0.2365,
+        0.3077
+      ],
+      "depth_norm": 0.7591,
+      "tint": [
+        1.0,
+        0.9723,
+        0.9141
+      ]
+    },
+    {
+      "id": "door",
+      "file": "off_2_door.jpeg",
+      "label": "檐下门口灯",
+      "type": "incandescent",
+      "color_hex": "#ffca7a",
+      "default_intensity": 1.0,
+      "uv": [
+        0.3632,
+        0.4325
+      ],
+      "depth_norm": 0.741,
+      "tint": [
+        1.0,
+        0.9829,
+        0.9117
+      ]
+    },
+    {
+      "id": "fridge",
+      "file": "off_3_fridge.jpeg",
+      "label": "饮品冰柜",
+      "type": "fluorescent",
+      "color_hex": "#cdeeff",
+      "default_intensity": 1.0,
+      "uv": [
+        0.552,
+        0.565
+      ],
+      "depth_norm": 0.6032,
+      "tint": [
+        0.8715,
+        0.9617,
+        1.0
+      ]
+    },
+    {
+      "id": "window",
+      "file": "off_4_window.jpeg",
+      "label": "二楼老木窗",
+      "type": "incandescent",
+      "color_hex": "#ffb966",
+      "default_intensity": 1.0,
+      "uv": [
+        0.3545,
+        0.198
+      ],
+      "depth_norm": 0.6627,
+      "tint": [
+        1.0,
+        0.7375,
+        0.4072
+      ]
+    },
+    {
+      "id": "sodium",
+      "file": "off_5_sodium.jpeg",
+      "label": "梧桐钠灯路灯",
+      "type": "sodium",
+      "color_hex": "#ff9a3c",
+      "default_intensity": 1.0,
+      "uv": [
+        0.7678,
+        0.2009
+      ],
+      "depth_norm": 0.4196,
+      "tint": [
+        1.0,
+        0.9947,
+        0.9664
+      ]
+    },
+    {
+      "id": "far_led",
+      "file": "off_6_far_led.jpeg",
+      "label": "巷尾远端街灯",
+      "type": "led",
+      "color_hex": "#b7dcff",
+      "default_intensity": 1.0,
+      "uv": [
+        0.866,
+        0.4293
+      ],
+      "depth_norm": 0.1256,
+      "tint": [
+        0.9548,
+        0.9969,
+        1.0
+      ]
+    }
+  ]
+}

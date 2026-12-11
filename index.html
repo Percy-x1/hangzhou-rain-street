@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>杭州雨夜 · 实时重打光 (Three.js WebGPU)</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="stage">
+        <canvas id="scene-canvas"></canvas>
+
+        <!-- Loading overlay -->
+        <div id="loader">
+          <div class="loader-card">
+            <div class="loader-title">杭州雨夜 · 街角商铺</div>
+            <div class="loader-sub">正在加载光源拆层、法线与米制深度图…</div>
+            <div class="loader-bar">
+              <div id="loader-fill"></div>
+            </div>
+            <div id="loader-status">0%</div>
+          </div>
+        </div>
+
+        <!-- CCTV HUD overlay (visible only in CCTV mode) -->
+        <div id="cctv-hud" class="hidden">
+          <div class="cctv-top-left">
+            <div class="cctv-cam">HZ-CAM-07</div>
+            <div class="cctv-loc">老城区 · 巷口北侧</div>
+          </div>
+          <div class="cctv-top-right">
+            <span class="rec-dot"></span>
+            <span>REC</span>
+            <span id="cctv-clock">2026/12/10 23:47:45</span>
+          </div>
+          <div class="cctv-bottom-left">640×360 · 15FPS · IR-OFF</div>
+          <div class="cctv-crosshair"></div>
+        </div>
+
+        <!-- Subtle demo subtitle bar -->
+        <div id="demo-caption" class="hidden"></div>
+
+        <!-- Bottom-left translucent control panel -->
+        <aside id="control-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-title">杭州雨夜 · 重打光</span>
+              <span id="backend-badge" class="badge">WebGPU</span>
+            </div>
+            <div class="header-actions">
+              <button id="btn-mute" class="icon-btn" title="静音/开启声音 (M)">🔊</button>
+              <button id="btn-collapse" class="icon-btn" title="折叠面板 (H)">−</button>
+            </div>
+          </div>
+
+          <div id="panel-body">
+            <!-- 6 Light sliders -->
+            <section class="panel-section">
+              <div class="section-label">街区光源（6 路独立拆层）</div>
+              <div id="lights-list"></div>
+              <div class="action-row">
+                <button id="btn-all-off" class="btn">全部熄灭</button>
+                <button id="btn-seq-on" class="btn">逐盏点亮</button>
+                <button id="btn-reset" class="btn">恢复原图</button>
+              </div>
+            </section>
+
+            <!-- 3D Light Orb -->
+            <section class="panel-section">
+              <div class="section-row">
+                <span class="section-label">3D 光球重照</span>
+                <button id="btn-orb-toggle" class="btn btn-sm">开启光球</button>
+              </div>
+              <div class="swatch-row">
+                <button class="swatch active" data-color="#fff4dc" style="--swatch:#fff4dc" title="暖白"></button>
+                <button class="swatch" data-color="#ffffff" style="--swatch:#ffffff" title="纯白"></button>
+                <button class="swatch" data-color="#62b8ff" style="--swatch:#62b8ff" title="冰蓝"></button>
+                <button class="swatch" data-color="#ff5268" style="--swatch:#ff5268" title="珊瑚红"></button>
+                <button class="swatch" data-color="#ffe37a" style="--swatch:#ffe37a" title="淡黄"></button>
+                <div class="orb-intensity-wrap">
+                  <input id="slider-orb-power" type="range" min="0.2" max="2.5" step="0.05" value="1.3" />
+                </div>
+              </div>
+              <div class="hint-line">点击画面灯光可直接开关 · 开启光球后拖拽移动，滚轮调景深</div>
+            </section>
+
+            <!-- Weather -->
+            <section class="panel-section">
+              <div class="section-label">江南烟雨</div>
+              <div class="slider-row">
+                <span class="slider-name">雨势</span>
+                <input id="slider-rain" type="range" min="0" max="1.5" step="0.02" value="0.32" />
+                <span id="val-rain" class="slider-val">32%</span>
+              </div>
+              <div class="slider-row">
+                <span class="slider-name">雾气</span>
+                <input id="slider-fog" type="range" min="0" max="1.2" step="0.02" value="0.15" />
+                <span id="val-fog" class="slider-val">15%</span>
+              </div>
+              <div class="slider-row">
+                <button id="btn-bgm-toggle" class="bgm-label-btn active" title="开启/关闭背景音乐">♪ 背景音乐</button>
+                <input id="slider-bgm" type="range" min="0" max="1" step="0.02" value="0.55" />
+                <span id="val-bgm" class="slider-val">55%</span>
+              </div>
+            </section>
+
+            <!-- Camera Mode & Demo -->
+            <section class="panel-section">
+              <div class="section-row">
+                <span class="section-label">镜头模式</span>
+                <div class="seg-group">
+                  <button id="btn-cam-photo" class="seg-btn active">写真</button>
+                  <button id="btn-cam-cctv" class="seg-btn">监控</button>
+                </div>
+              </div>
+              <div class="action-row" style="margin-top: 8px">
+                <button id="btn-demo" class="btn btn-accent">▶ 播放光影演示</button>
+              </div>
+            </section>
+
+            <div class="panel-footer">
+              <span>快捷键: H 隐藏面板 · Space 光球 · R 复原</span>
+              <span id="fps-counter">-- FPS</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Minimal floating button when panel is collapsed -->
+        <button id="btn-expand-float" class="hidden">打开控制面板 (H)</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
